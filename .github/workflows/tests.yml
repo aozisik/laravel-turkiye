@@ -2,6 +2,7 @@ name: tests
 
 on:
   push:
+    branches: [master]
   pull_request:
   schedule:
     - cron: '0 6 * * 1'
@@ -37,7 +38,7 @@ jobs:
     name: PHP ${{ matrix.php }} / Laravel ${{ matrix.laravel }}
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - uses: shivammathur/setup-php@v2
         with:
@@ -46,6 +47,10 @@ jobs:
 
       - name: Install dependencies
         run: |
+          # CI-only: allow resolving EOL Laravel/PHPUnit releases that have published advisories,
+          # and the Carbon 1.x update-helper plugin pulled in by Laravel 5.x.
+          composer config audit.block-insecure false || true
+          composer config --no-plugins allow-plugins.kylekatarnls/update-helper true
           composer require "illuminate/support:${{ matrix.laravel }}" "illuminate/validation:${{ matrix.laravel }}" "orchestra/testbench:${{ matrix.testbench }}" --no-update --no-interaction
           composer update --prefer-dist --no-interaction --no-progress
 
