@@ -1,7 +1,7 @@
 Laravel Türkiye Paketi 🇹🇷
 ==========
 
-![](https://travis-ci.org/aozisik/laravel-turkiye.svg?branch=master)
+[![tests](https://github.com/aozisik/laravel-turkiye/actions/workflows/tests.yml/badge.svg?branch=2.x)](https://github.com/aozisik/laravel-turkiye/actions/workflows/tests.yml?query=branch%3A2.x)
 
 Türkiye'ye hizmet eden Laravel uygulamalarınız için doğrulama yardımcıları içerir. Türkçe dil yardımcıları ayrı bir pakete taşınmıştır:
 * [https://github.com/aozisik/turkce](https://github.com/aozisik/turkce)

@@ -1,7 +1,7 @@
 <?php
 namespace Aozisik\LaravelTurkiye\Providers;
 
-use Aozisik\Turkiye\Validation\Iban;
+use Aozisik\LaravelTurkiye\Validation\Iban;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Facades\Validator;
 use Aozisik\LaravelTurkiye\Validation\TcKimlikNo;
