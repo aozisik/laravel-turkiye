@@ -7,7 +7,10 @@ class TrIbanRule implements Rule
 {
     public function passes($attribute, $value)
     {
-        $value = preg_replace('/\ /', '', $value);
+        if (!is_scalar($value)) {
+            return false;
+        }
+        $value = preg_replace('/\ /', '', (string) $value);
 
         if (substr($value, 0, 2) !== 'TR' || strlen($value) !== 26) {
             return false;

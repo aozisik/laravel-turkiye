@@ -7,7 +7,11 @@ class VergiKimlikNoRule implements Rule
 {
     public function passes($attribute, $value)
     {
-        if (strlen($value) !== 10) {
+        if (!is_scalar($value)) {
+            return false;
+        }
+        $value = (string) $value;
+        if (!preg_match('/\A[0-9]{10}\z/', $value)) {
             return false;
         }
         $sum = 0;
