@@ -16,6 +16,7 @@ class ValidationTests extends TestCase
 
         $this->assertTrue($validator->validate('10000000146')); // Mustafa Kemal Atatürk!
         $this->assertTrue($validator->validate('35044266730')); // Uğur Dündar?
+        $this->assertTrue($validator->validate('19191909122')); // 10. hane kontrolünde ara sonuç negatif (-8), #10
 
         $this->assertFalse($validator->validate('1235'));
         $this->assertFalse($validator->validate('11111111110')); // Haberlere çıkan şanssız arkadaşımızın başına daha fazla bela açılmasın...
@@ -27,6 +28,9 @@ class ValidationTests extends TestCase
         $this->assertFalse($validator->validate('63261461122'));
         $this->assertFalse($validator->validate('12341232232'));
         $this->assertFalse($validator->validate('342597100692'));
+        $this->assertFalse($validator->validate('abcdefghijk'));
+        $this->assertFalse($validator->validate(null));
+        $this->assertFalse($validator->validate(['19191909122']));
     }
 
     private function vkn_dogrulama($value)

@@ -19,8 +19,11 @@ class TcKimlikNo implements Validator
 
     public function validate($value)
     {
-        $value = strval($value);
-        if (strlen($value) != 11 || $value[0] === '0' || in_array($value, $this->disallowed)) {
+        if (!is_scalar($value)) {
+            return false;
+        }
+        $value = (string) $value;
+        if (!preg_match('/\A[1-9][0-9]{10}\z/', $value) || in_array($value, $this->disallowed, true)) {
             return false;
         }
         return $this->firstCheck($value) && $this->secondCheck($value);
@@ -36,7 +39,9 @@ class TcKimlikNo implements Validator
         for ($i = 1;$i < 9;$i = $i + 2) {
             $b = $b + $value[$i];
         }
-        return ($a * 7 - $b) % 10 == $value[9];
+        // $a * 7 - $b can be negative, and PHP's % keeps the sign of the dividend
+        // (-8 % 10 === -8). Shift into 0..9 before comparing.
+        return (($a * 7 - $b) % 10 + 10) % 10 == $value[9];
     }
 
     private function secondCheck($value)
